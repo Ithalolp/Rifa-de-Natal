@@ -52,26 +52,25 @@
       if (!b || b.disabled) return;
       const n = +b.dataset.n;
       state.sel.has(n) ? state.sel.delete(n) : state.sel.add(n);
-      paint(); updateBar();
+      paintBall(b); updateBar();
       if (state.sel.has(n)) { // confirmação visual discreta
         b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop');
         b.addEventListener('animationend', () => b.classList.remove('is-pop'), { once: true });
       }
     });
   }
-  function paint() {
-    document.querySelectorAll('.ball').forEach(b => {
-      const n = +b.dataset.n, isSold = sold.has(n), on = state.sel.has(n), mine = state.mine.includes(n), vis = on || mine;
-      b.classList.toggle('is-selected', on);
-      b.classList.toggle('is-mine', mine);
-      b.classList.toggle('is-sold', isSold);
-      b.disabled = isSold || mine;
-      b.textContent = vis ? String(n).padStart(2, '0') : '';
-      b.setAttribute('aria-pressed', on);
-      b.setAttribute('aria-label', (vis ? 'Número ' + n : 'Bolinha escondida') +
-        (isSold ? ', vendido' : mine ? ', seu número' : on ? ', escolhido' : ''));
-    });
+  function paintBall(b) {
+    const n = +b.dataset.n, isSold = sold.has(n), on = state.sel.has(n), mine = state.mine.includes(n), vis = on || mine;
+    b.classList.toggle('is-selected', on);
+    b.classList.toggle('is-mine', mine);
+    b.classList.toggle('is-sold', isSold);
+    b.disabled = isSold || mine;
+    b.textContent = vis ? String(n).padStart(2, '0') : '';
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', (vis ? 'Número ' + n : 'Bolinha escondida') +
+      (isSold ? ', vendido' : mine ? ', seu número' : on ? ', escolhido' : ''));
   }
+  function paint() { document.querySelectorAll('.ball').forEach(paintBall); }
   function updateBar() {
     // A barra aparece na tela de escolha; vazia fica discreta e o botão desativado
     const n = state.sel.size;
