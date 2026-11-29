@@ -62,12 +62,13 @@
     });
   }
   function updateBar() {
+    // A barra de pagar só aparece na tela de escolha
     $('#bar').hidden = !state.sel.size || state.view !== 'pick';
     $('#cnt').textContent = state.sel.size + ' número(s)';
     $('#tot').textContent = brl(total());
   }
 
-  // Troca de tela e leva o foco para a tela nova (senão ele ficaria num botão escondido).
+  // Troca de tela e leva o foco para a tela nova
   const focusTarget = { pick: '#v-pick', pay: '#payT', ticket: '#tkT' };
   function show(view, focus = true) {
     state.view = view;
@@ -82,12 +83,10 @@
 
   const pad = n => String(n).padStart(2, '0');
 
-  // Remove caracteres de controle que podem quebrar a URL
   function sanitizeMsg(s) {
     return s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
   }
 
-  // Codifica string em UTF-8 percent-encoding tratando surrogate pairs corretamente.
   function encodeForWhatsApp(str) {
     const bytes = [];
     for (const ch of Array.from(str)) {
@@ -135,11 +134,11 @@
     ].join('\n');
   }
 
-  // A mensagem só aparece dentro do WhatsApp: aqui apenas montamos o link de envio.
   function updateMsg() {
     const msg = sanitizeMsg(buildMsg());
     $('#gp').href = 'https://wa.me/' + CFG.whats + '?text=' + encodeForWhatsApp(msg);
   }
+  
   const clearFields = () => { $('#nm').value = ''; $('#tl').value = ''; };
 
   function openPay() {
@@ -166,6 +165,7 @@
     btn.textContent = ok ? 'Copiado ✓' : 'Não consegui copiar';
     setTimeout(() => { btn.textContent = label; }, 2500);
   }
+  
   function onSend(e) {
     const nome = $('#nm').value.trim(), tel = $('#tl').value.trim(), nums = sortedSel();
     if (!nome || tel.replace(/\D/g, '').length < 10) {
@@ -184,7 +184,20 @@
     }, 0);
   }
 
-  $('#cta').onclick = () => $('#g').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  // ==========================================
+  // CORREÇÃO DO BOTÃO "ESCOLHER MEU NÚMERO"
+  // ==========================================
+  $('#cta').onclick = () => {
+    if (state.view !== 'pick') {
+      // Se estiver no pagamento ou na tela de sucesso, volta para a escolha
+      show('pick');
+    } else {
+      // Se já estiver na escolha, apenas rola até as bolinhas
+      $('#g').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }
+  };
+  // ==========================================
+
   $('#go').onclick = openPay;
   $('#vl').onclick = () => show('pick');
   $('#again').onclick = () => show('pick');
@@ -193,7 +206,6 @@
   $('#nm').oninput = updateMsg;
   $('#tl').oninput = e => { e.target.value = maskTel(e.target.value); updateMsg(); };
 
-  // Removida a linha: $('#tkNum').textContent = fmtNum(CFG.whats);
   renderHero(); buildGrid(); paint();
   $('#mn').textContent = state.mine.slice().sort((a, b) => a - b).join(', ');
   show(state.mine.length ? 'ticket' : 'pick', false);
