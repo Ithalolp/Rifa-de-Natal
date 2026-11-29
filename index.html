@@ -1,84 +1,134 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rifa de Natal</title>
-<meta name="description" content="Rifa de Natal: cada bolinha esconde um número. Escolha o seu por R$ 5,00, pague por Pix e concorra a prêmios de até R$ 100.">
-<meta name="theme-color" content="#05241b">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Rifa de Natal">
-<meta property="og:description" content="Escolha uma bolinha, revele seu número e concorra a prêmios de até R$ 100.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<div class="wrap">
-  <header class="hero">
-    <div class="hero__text">
-      <h1>Rifa de Natal</h1>
-      <p class="lede" id="lede"></p>
-      <div class="facts">
-        <div class="fact"><span>Valor por número</span><b id="kPreco"></b></div>
-      </div>
-      <!-- Botão CTA: aparece SOMENTE no hero (início do site) -->
-      <button class="btn btn--block cta" id="cta" type="button">Escolher meu número</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Rifa de Natal</title>
+    <meta
+      name="description"
+      content="Rifa de Natal: cada bolinha esconde um número. Escolha o seu por R$ 5,00, pague por Pix e concorra a prêmios de até R$ 100."
+    />
+    <meta name="theme-color" content="#05241b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rifa de Natal" />
+    <meta
+      property="og:description"
+      content="Escolha uma bolinha, revele seu número e concorra a prêmios de até R$ 100."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero__text">
+          <h1>Rifa de Natal</h1>
+          <p class="lede" id="lede"></p>
+          <div class="facts">
+            <div class="fact">
+              <span>Valor por número</span><b id="kPreco"></b>
+            </div>
+          </div>
+          <!-- Botão CTA: aparece SOMENTE no hero (início do site) -->
+          <button class="btn btn--block cta" id="cta" type="button">
+            Escolher meu número
+          </button>
+        </div>
+        <section class="prize" aria-label="Prêmios">
+          <p class="prize__label">Maior prêmio</p>
+          <p class="prize__top" id="pTop"></p>
+          <p class="prize__rest">Também sorteamos <span id="pRest"></span></p>
+        </section>
+      </header>
+
+      <main>
+        <section id="v-pick" tabindex="-1">
+          <ul class="legend" aria-label="Legenda">
+            <li><i class="sw sw--free"></i>Livre</li>
+            <li><i class="sw sw--sel"></i>Escolhido</li>
+            <li id="lgSold" hidden><i class="sw sw--sold"></i>Vendido</li>
+          </ul>
+          <div class="grid" id="g"></div>
+        </section>
+
+        <section id="v-pay" class="panel" hidden aria-labelledby="payT">
+          <h2 id="payT" tabindex="-1">Pagamento</h2>
+          <p>Números: <strong id="pn"></strong></p>
+          <p>Total: <strong id="pt"></strong></p>
+          <label for="nm">Seu nome</label>
+          <input
+            id="nm"
+            name="rifa_nome"
+            autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+            data-lpignore="true"
+            data-1p-ignore
+          />
+          <label for="tl">WhatsApp com DDD</label>
+          <input
+            id="tl"
+            name="rifa_whats"
+            inputmode="tel"
+            autocomplete="off"
+            maxlength="15"
+            placeholder="(00) 00000-0000"
+            data-lpignore="true"
+            data-1p-ignore
+          />
+          <label for="cp">Chave Pix</label>
+          <input id="cp" readonly autocomplete="off" />
+          <button class="btn btn--ghost btn--block" id="cb" type="button">
+            Copiar chave Pix
+          </button>
+          <p class="note">
+            Pague pelo Pix e depois envie o comprovante no WhatsApp.
+          </p>
+          <p class="err" id="pe" role="alert"></p>
+          <a
+            class="btn btn--block"
+            id="gp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Enviar no WhatsApp</a
+          >
+          <button class="btn btn--ghost btn--block" id="vl" type="button">
+            Voltar
+          </button>
+        </section>
+
+        <section id="v-ticket" class="panel" hidden aria-labelledby="tkT">
+          <h2 id="tkT" tabindex="-1">Feliz Natal e boa sorte!</h2>
+          <p>Seus números: <strong id="mn"></strong></p>
+          <!-- Linha removida daqui -->
+          <p class="note">Quer tentar outros números? Escolha mais bolinhas.</p>
+          <button class="btn btn--block" id="again" type="button">
+            Escolher mais números
+          </button>
+        </section>
+      </main>
     </div>
-    <section class="prize" aria-label="Prêmios">
-      <p class="prize__label">Maior prêmio</p>
-      <p class="prize__top" id="pTop"></p>
-      <p class="prize__rest">Também sorteamos <span id="pRest"></span></p>
-    </section>
-  </header>
 
-  <main>
-    <section id="v-pick" tabindex="-1">
-      <ul class="legend" aria-label="Legenda">
-        <li><i class="sw sw--free"></i>Livre</li>
-        <li><i class="sw sw--sel"></i>Escolhido</li>
-        <li id="lgSold" hidden><i class="sw sw--sold"></i>Vendido</li>
-      </ul>
-      <div class="grid" id="g"></div>
-    </section>
+    <div class="bar" id="bar" hidden>
+      <div><small id="cnt"></small><b id="tot"></b></div>
+      <button class="btn" id="go" type="button">Pagar com Pix</button>
+    </div>
 
-    <section id="v-pay" class="panel" hidden aria-labelledby="payT">
-      <h2 id="payT" tabindex="-1">Pagamento</h2>
-      <p>Números: <strong id="pn"></strong></p>
-      <p>Total: <strong id="pt"></strong></p>
-      <label for="nm">Seu nome</label>
-      <input id="nm" name="rifa_nome" autocomplete="off" autocapitalize="words" spellcheck="false" data-lpignore="true" data-1p-ignore>
-      <label for="tl">WhatsApp com DDD</label>
-      <input id="tl" name="rifa_whats" inputmode="tel" autocomplete="off" maxlength="15" placeholder="(00) 00000-0000" data-lpignore="true" data-1p-ignore>
-      <label for="cp">Chave Pix</label>
-      <input id="cp" readonly autocomplete="off">
-      <button class="btn btn--ghost btn--block" id="cb" type="button">Copiar chave Pix</button>
-      <p class="note">Pague pelo Pix e depois envie o comprovante no WhatsApp.</p>
-      <p class="err" id="pe" role="alert"></p>
-      <a class="btn btn--block" id="gp" href="#" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a>
-      <button class="btn btn--ghost btn--block" id="vl" type="button">Voltar</button>
-    </section>
-
-    <section id="v-ticket" class="panel" hidden aria-labelledby="tkT">
-      <h2 id="tkT" tabindex="-1">Feliz Natal e boa sorte!</h2>
-      <p>Seus números: <strong id="mn"></strong></p>
-      <!-- Linha removida daqui -->
-      <p class="note">Quer tentar outros números? Escolha mais bolinhas.</p>
-      <button class="btn btn--block" id="again" type="button">Escolher mais números</button>
-    </section>
-
-  </main>
-</div>
-
-<div class="bar" id="bar" hidden>
-  <div><small id="cnt"></small><b id="tot"></b></div>
-  <button class="btn" id="go" type="button">Pagar com Pix</button>
-</div>
-
-<script src="js/config.js"></script>
-<script src="js/app.js"></script>
-</body>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
