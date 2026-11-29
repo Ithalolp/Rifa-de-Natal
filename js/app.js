@@ -90,9 +90,6 @@
   }
 
   // Codifica string em UTF-8 percent-encoding tratando surrogate pairs corretamente.
-  // Evita o bug do wa.me que corrompe emojis (> U+FFFF) em "�" no WhatsApp.
-  // Diferença crítica do encodeURIComponent: aqui TODO byte vira %XX, deixando
-  // a URL 100% ASCII — o WhatsApp não tem o que re-decodificar errado.
   function encodeForWhatsApp(str) {
     const bytes = [];
     for (const ch of Array.from(str)) {
@@ -104,7 +101,6 @@
       } else if (cp < 0x10000) {
         bytes.push(0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
       } else {
-        // Fora do BMP (emojis modernos) — surrogate pair fundido corretamente em 4 bytes
         bytes.push(
           0xF0 | (cp >> 18),
           0x80 | ((cp >> 12) & 0x3F),
@@ -116,6 +112,9 @@
     return bytes.map(b => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('');
   }
 
+  // IMPORTANTE: sem emojis fora do BMP. Apenas caracteres Unicode 1.0 (BMP-safe)
+  // que são renderizados por qualquer fonte em qualquer Android/iOS.
+  // Estrelas, losangos, setas, traços e check — todos < U+FFFF.
   function buildMsg() {
     const nums = sortedSel();
     const nome = $('#nm').value.trim() || '(seu nome)';
@@ -124,20 +123,20 @@
     const plural = nums.length > 1 ? 'Números' : 'Número';
 
     return [
-      '🎄 *RIFA DE NATAL* 🎄',
+      '★ RIFA DE NATAL ★',
       '━━━━━━━━━━━━━━━━',
       '',
       'Olá! Já fiz o pagamento via Pix e estou enviando meu comprovante.',
       '',
-      '🎁 *' + plural + ':* ' + listaNums,
-      '💰 *Total:* ' + brl(total()) + ' (' + nums.length + ' × ' + brl(CFG.preco) + ')',
-      '👤 *Nome:* ' + nome,
-      '📱 *WhatsApp:* ' + tel,
+      '✦ ' + plural + ': ' + listaNums,
+      '› Total: ' + brl(total()) + ' (' + nums.length + ' × ' + brl(CFG.preco) + ')',
+      '› Nome: ' + nome,
+      '› WhatsApp: ' + tel,
       '',
       '━━━━━━━━━━━━━━━━',
-      '✅ O comprovante segue em anexo.',
+      '✓ O comprovante segue em anexo.',
       '',
-      '_Obrigado e Feliz Natal!_ 🎉'
+      '_Obrigado e Feliz Natal!_'
     ].join('\n');
   }
 
@@ -152,7 +151,7 @@
     $('#pn').textContent = sortedSel().map(n => pad(n) + ' (' + brl(CFG.preco) + ')').join(', ');
     $('#pt').textContent = brl(total());
     $('#cp').value = CFG.pixChave;
-    clearFields();                       // nada de dados anteriores: a pessoa digita de novo
+    clearFields();
     $('#cb').textContent = 'Copiar chave Pix';
     $('#pe').textContent = '';
     updateMsg();
@@ -172,7 +171,6 @@
     btn.textContent = ok ? 'Copiado ✓' : 'Não consegui copiar';
     setTimeout(() => { btn.textContent = label; }, 2500);
   }
-  // O botão é um link real (<a>): o navegador não bloqueia como pop-up.
   function onSend(e) {
     const nome = $('#nm').value.trim(), tel = $('#tl').value.trim(), nums = sortedSel();
     if (!nome || tel.replace(/\D/g, '').length < 10) {
@@ -183,7 +181,7 @@
     }
     $('#pe').textContent = '';
     updateMsg();
-    setTimeout(() => {                   // depois que o link abriu
+    setTimeout(() => {
       nums.forEach(n => { if (!state.mine.includes(n)) state.mine.push(n); });
       saveMine(); state.sel.clear(); paint(); clearFields();
       $('#mn').textContent = state.mine.slice().sort((a, b) => a - b).join(', ');
