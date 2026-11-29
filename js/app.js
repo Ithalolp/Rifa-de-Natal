@@ -28,11 +28,17 @@
   // Bolinhas criadas uma única vez; depois só mudam de estado (o foco do teclado não se perde).
   function buildGrid() {
     const g = $('#g'), f = document.createDocumentFragment();
-    for (let n = 1; n <= CFG.total; n++) {
+    // Embaralha a cada carregamento: a posição da bolinha não revela o número.
+    const order = Array.from({ length: CFG.total }, (_, i) => i + 1);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    order.forEach(n => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'ball'; b.dataset.n = n;
       f.appendChild(b);
-    }
+    });
     g.appendChild(f);
     g.addEventListener('click', e => {
       const b = e.target.closest('.ball');
@@ -44,13 +50,15 @@
   }
   function paint() {
     document.querySelectorAll('.ball').forEach(b => {
-      const n = +b.dataset.n, isSold = sold.has(n), on = state.sel.has(n), vis = on || state.mine.includes(n);
+      const n = +b.dataset.n, isSold = sold.has(n), on = state.sel.has(n), mine = state.mine.includes(n), vis = on || mine;
       b.classList.toggle('is-selected', on);
+      b.classList.toggle('is-mine', mine);
       b.classList.toggle('is-sold', isSold);
-      b.disabled = isSold;
+      b.disabled = isSold || mine;
       b.textContent = vis ? String(n).padStart(2, '0') : '';
       b.setAttribute('aria-pressed', on);
-      b.setAttribute('aria-label', (vis ? 'Número ' + n : 'Bolinha escondida') + (isSold ? ', vendido' : on ? ', escolhido' : ''));
+      b.setAttribute('aria-label', (vis ? 'Número ' + n : 'Bolinha escondida') +
+        (isSold ? ', vendido' : mine ? ', seu número' : on ? ', escolhido' : ''));
     });
   }
   function updateBar() {
