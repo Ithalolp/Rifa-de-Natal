@@ -95,15 +95,9 @@
       '📎 O comprovante segue em anexo.',
       'Obrigado e Feliz Natal! ✨'].join('\n');
   }
-  // Mostra a mensagem na tela (negrito do WhatsApp vira <strong>) e atualiza o link de envio.
+  // A mensagem só aparece dentro do WhatsApp: aqui apenas montamos o link de envio.
   function updateMsg() {
-    const m = buildMsg(), el = $('#bubble');
-    el.textContent = '';
-    m.split(/(\*[^*\n]+\*)/).forEach(p => {
-      if (/^\*[^*\n]+\*$/.test(p)) { const s = document.createElement('strong'); s.textContent = p.slice(1, -1); el.appendChild(s); }
-      else el.appendChild(document.createTextNode(p));
-    });
-    $('#gp').href = 'https://wa.me/' + CFG.whats + '?text=' + encodeURIComponent(m);
+    $('#gp').href = 'https://wa.me/' + CFG.whats + '?text=' + encodeURIComponent(buildMsg());
   }
   const clearFields = () => { $('#nm').value = ''; $('#tl').value = ''; };
 
@@ -159,7 +153,7 @@
   $('#nm').oninput = updateMsg;
   $('#tl').oninput = e => { e.target.value = maskTel(e.target.value); updateMsg(); };
 
-  $('#toNum').textContent = $('#tkNum').textContent = fmtNum(CFG.whats);
+  $('#tkNum').textContent = fmtNum(CFG.whats);
   renderHero(); buildGrid(); paint();
   $('#mn').textContent = state.mine.slice().sort((a, b) => a - b).join(', ');
   show(state.mine.length ? 'ticket' : 'pick', false);
