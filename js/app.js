@@ -113,7 +113,6 @@
     $('#cp').value = CFG.pixChave;
     clearFields();                       // nada de dados anteriores: a pessoa digita de novo
     $('#cb').textContent = 'Copiar chave Pix';
-    $('#cm').textContent = 'Copiar mensagem';
     $('#pe').textContent = '';
     updateMsg();
     show('pay');
@@ -157,7 +156,6 @@
   $('#again').onclick = () => show('pick');
   $('#cb').onclick = () => { $('#cp').select(); copyText(CFG.pixChave, $('#cb'), 'Copiar chave Pix'); };
   $('#gp').onclick = onSend;
-  $('#cm').onclick = () => copyText(buildMsg(), $('#cm'), 'Copiar mensagem');
   $('#nm').oninput = updateMsg;
   $('#tl').oninput = e => { e.target.value = maskTel(e.target.value); updateMsg(); };
 
