@@ -109,7 +109,8 @@
     return bytes.map(b => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('');
   }
 
-    function buildMsg() {
+      // VERSÃO ULTRA-SAFE (Se os emojis coloridos continuarem virando "�")
+  function buildMsg() {
     const nums = sortedSel();
     const nome = $('#nm').value.trim() || '(seu nome)';
     const tel = $('#tl').value.trim() || '(seu WhatsApp)';
@@ -117,23 +118,23 @@
     const plural = nums.length > 1 ? 'Números' : 'Número';
 
     return [
-      '🎄 *RIFA DE NATAL* 🎄',
+      '★  R I F A   D E   N A T A L  ★',
       '╭──────────────────────╮',
-      '   ✨ *COMPROVANTE DE RESERVA* ✨',
+      '   ✦ COMPROVANTE DE RESERVA ✦',
       '╰──────────────────────╯',
       '',
       'Olá! Já fiz o pagamento via Pix e estou enviando o comprovante em anexo.',
       '',
-      '  💰 *Total:* ' + brl(total()) + ' (' + nums.length + ' × ' + brl(CFG.preco) + ')',
-      '  🎟️ *' + plural + ':* ' + listaNums,
+      '  › Total: ' + brl(total()) + ' (' + nums.length + ' × ' + brl(CFG.preco) + ')',
+      '  › ' + plural + ': ' + listaNums,
       '',
       '┏━━━━━━━━━━━━━━━━━━━━━━',
-      '┃ 👤 *Nome:* ' + nome,
-      '┃ 📱 *WhatsApp:* ' + tel,
+      '┃ › Nome: ' + nome,
+      '┃ › WhatsApp: ' + tel,
       '┗━━━━━━━━━━━━━━━━━━━━━━',
       '',
-      'Desejo muita sorte a nós dois! 🍀',
-      '_Obrigado e Feliz Natal!_ 🎁'
+      'Desejo muita sorte a nós dois!',
+      '_Obrigado e Feliz Natal!_ ✧'
     ].join('\n');
   }
 
