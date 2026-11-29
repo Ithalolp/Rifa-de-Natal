@@ -80,47 +80,88 @@
     }
   }
 
+  const pad = n => String(n).padStart(2, '0');
+  const fmtNum = w => '+' + w.slice(0, 2) + ' ' + w.slice(2, 4) + ' ' +
+    (w.length > 12 ? w.slice(4, 9) + '-' + w.slice(9) : w.slice(4, 8) + '-' + w.slice(8));
+
+  function buildMsg() {
+    const nums = sortedSel(), nome = $('#nm').value.trim() || '(seu nome)', tel = $('#tl').value.trim() || '(seu WhatsApp)';
+    return ['🎄 *RIFA DE NATAL* 🎄', '',
+      'Olá! Já fiz o pagamento via Pix e estou enviando meu comprovante.', '',
+      '🎟️ *' + (nums.length > 1 ? 'Números' : 'Número') + ':* ' + nums.map(pad).join(', '),
+      '💰 *Total:* ' + brl(total()) + ' (' + nums.length + ' × ' + brl(CFG.preco) + ')',
+      '👤 *Nome:* ' + nome,
+      '📱 *WhatsApp:* ' + tel, '',
+      '📎 O comprovante segue em anexo.',
+      'Obrigado e Feliz Natal! ✨'].join('\n');
+  }
+  // Mostra a mensagem na tela (negrito do WhatsApp vira <strong>) e atualiza o link de envio.
+  function updateMsg() {
+    const m = buildMsg(), el = $('#bubble');
+    el.textContent = '';
+    m.split(/(\*[^*\n]+\*)/).forEach(p => {
+      if (/^\*[^*\n]+\*$/.test(p)) { const s = document.createElement('strong'); s.textContent = p.slice(1, -1); el.appendChild(s); }
+      else el.appendChild(document.createTextNode(p));
+    });
+    $('#gp').href = 'https://wa.me/' + CFG.whats + '?text=' + encodeURIComponent(m);
+  }
+  const clearFields = () => { $('#nm').value = ''; $('#tl').value = ''; };
+
   function openPay() {
-    $('#pn').textContent = sortedSel().map(n => n + ' (' + brl(CFG.preco) + ')').join(', ');
+    $('#pn').textContent = sortedSel().map(n => pad(n) + ' (' + brl(CFG.preco) + ')').join(', ');
     $('#pt').textContent = brl(total());
     $('#cp').value = CFG.pixChave;
+    clearFields();                       // nada de dados anteriores: a pessoa digita de novo
     $('#cb').textContent = 'Copiar chave Pix';
+    $('#cm').textContent = 'Copiar mensagem';
     $('#pe').textContent = '';
+    updateMsg();
     show('pay');
   }
-  async function copyPix() {
-    $('#cp').select();
-    try { await navigator.clipboard.writeText(CFG.pixChave); $('#cb').textContent = 'Copiado ✓'; }
-    catch (e) {
-      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
-      $('#cb').textContent = ok ? 'Copiado ✓' : 'Selecione a chave e copie';
+  async function copyText(text, btn, label) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+    if (!ok) {
+      try {
+        const t = document.createElement('textarea');
+        t.value = text; t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove();
+      } catch (e) {}
     }
+    btn.focus();
+    btn.textContent = ok ? 'Copiado ✓' : 'Não consegui copiar';
+    setTimeout(() => { btn.textContent = label; }, 2500);
   }
-  function sendWhats() {
+  // O botão é um link real (<a>): o navegador não bloqueia como pop-up.
+  function onSend(e) {
     const nome = $('#nm').value.trim(), tel = $('#tl').value.trim(), nums = sortedSel();
-    if (!nome || tel.replace(/\D/g, '').length < 10) { $('#pe').textContent = 'Preencha seu nome e o WhatsApp com DDD.'; return; }
+    if (!nome || tel.replace(/\D/g, '').length < 10) {
+      e.preventDefault();
+      $('#pe').textContent = 'Preencha seu nome e o WhatsApp com DDD para enviar.';
+      (nome ? $('#tl') : $('#nm')).focus();
+      return;
+    }
     $('#pe').textContent = '';
-    const msg = ['*RIFA DE NATAL*', '', 'Olá! Já fiz o pagamento via Pix e estou enviando meu comprovante.', '',
-      '*' + (nums.length > 1 ? 'Números' : 'Número') + ':* ' + nums.map(n => n + ' (' + brl(CFG.preco) + ')').join(', '),
-      '*Total:* ' + brl(total()), '*Nome:* ' + nome, '*WhatsApp:* ' + tel, '',
-      'O comprovante segue em anexo.', 'Obrigado e Feliz Natal!'].join('\n');
-    const url = 'https://wa.me/' + CFG.whats + '?text=' + encodeURIComponent(msg);
-    const w = window.open(url, '_blank');
-    if (w) w.opener = null; else location.href = url;
-    nums.forEach(n => { if (!state.mine.includes(n)) state.mine.push(n); });
-    saveMine(); state.sel.clear(); paint();
-    $('#mn').textContent = state.mine.slice().sort((a, b) => a - b).join(', ');
-    show('ticket');
+    updateMsg();
+    setTimeout(() => {                   // depois que o link abriu
+      nums.forEach(n => { if (!state.mine.includes(n)) state.mine.push(n); });
+      saveMine(); state.sel.clear(); paint(); clearFields();
+      $('#mn').textContent = state.mine.slice().sort((a, b) => a - b).join(', ');
+      show('ticket');
+    }, 0);
   }
 
   $('#cta').onclick = () => $('#g').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   $('#go').onclick = openPay;
   $('#vl').onclick = () => show('pick');
   $('#again').onclick = () => show('pick');
-  $('#cb').onclick = copyPix;
-  $('#gp').onclick = sendWhats;
-  $('#tl').oninput = e => { e.target.value = maskTel(e.target.value); };
+  $('#cb').onclick = () => { $('#cp').select(); copyText(CFG.pixChave, $('#cb'), 'Copiar chave Pix'); };
+  $('#gp').onclick = onSend;
+  $('#cm').onclick = () => copyText(buildMsg(), $('#cm'), 'Copiar mensagem');
+  $('#nm').oninput = updateMsg;
+  $('#tl').oninput = e => { e.target.value = maskTel(e.target.value); updateMsg(); };
 
+  $('#toNum').textContent = $('#tkNum').textContent = fmtNum(CFG.whats);
   renderHero(); buildGrid(); paint();
   $('#mn').textContent = state.mine.slice().sort((a, b) => a - b).join(', ');
   show(state.mine.length ? 'ticket' : 'pick', false);
