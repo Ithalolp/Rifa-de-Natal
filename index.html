@@ -24,7 +24,6 @@
       <p class="lede" id="lede"></p>
       <div class="facts">
         <div class="fact"><span>Valor por número</span><b id="kPreco"></b></div>
-        <div class="fact" id="kLivresBox" hidden><span>Números livres</span><b id="kLivres"></b></div>
       </div>
       <button class="btn btn--block cta" id="cta" type="button">Escolher meu número</button>
     </div>
@@ -36,23 +35,17 @@
   </header>
 
   <main>
-    <div class="tabs" role="tablist" aria-label="Seções">
-      <button class="tab" id="b1" role="tab" aria-selected="true" type="button">Escolher números</button>
-      <button class="tab" id="b3" role="tab" aria-selected="false" type="button" hidden>Admin</button>
-    </div>
-
-    <section id="v-pick">
+    <section id="v-pick" tabindex="-1">
       <ul class="legend" aria-label="Legenda">
         <li><i class="sw sw--free"></i>Livre</li>
         <li><i class="sw sw--sel"></i>Escolhido</li>
-        <li><i class="sw sw--pend"></i>Aguardando Pix</li>
-        <li><i class="sw sw--sold"></i>Vendido</li>
+        <li id="lgSold" hidden><i class="sw sw--sold"></i>Vendido</li>
       </ul>
       <div class="grid" id="g"></div>
     </section>
 
     <section id="v-pay" class="panel" hidden aria-labelledby="payT">
-      <h2 id="payT">Pagamento</h2>
+      <h2 id="payT" tabindex="-1">Pagamento</h2>
       <p>Números: <strong id="pn"></strong></p>
       <p>Total: <strong id="pt"></strong></p>
       <label for="nm">Seu nome</label>
@@ -69,17 +62,12 @@
     </section>
 
     <section id="v-ticket" class="panel" hidden aria-labelledby="tkT">
-      <h2 id="tkT">Feliz Natal e boa sorte!</h2>
+      <h2 id="tkT" tabindex="-1">Feliz Natal e boa sorte!</h2>
       <p>Seus números: <strong id="mn"></strong></p>
       <p class="note">Quer tentar outros números? Escolha mais bolinhas.</p>
       <button class="btn btn--block" id="again" type="button">Escolher mais números</button>
     </section>
 
-    <section id="v-admin" class="panel" hidden aria-labelledby="adT">
-      <h2 id="adT">Reservas</h2>
-      <p id="adSum"></p>
-      <div id="adList"></div>
-    </section>
   </main>
 </div>
 
@@ -89,7 +77,6 @@
 </div>
 
 <script src="js/config.js"></script>
-<script src="js/db.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
