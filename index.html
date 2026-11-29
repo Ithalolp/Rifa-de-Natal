@@ -49,21 +49,26 @@
       <p>Números: <strong id="pn"></strong></p>
       <p>Total: <strong id="pt"></strong></p>
       <label for="nm">Seu nome</label>
-      <input id="nm" autocomplete="name">
+      <input id="nm" name="rifa_nome" autocomplete="off" autocapitalize="words" spellcheck="false" data-lpignore="true" data-1p-ignore>
       <label for="tl">WhatsApp com DDD</label>
-      <input id="tl" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(00) 00000-0000">
+      <input id="tl" name="rifa_whats" inputmode="tel" autocomplete="off" maxlength="15" placeholder="(00) 00000-0000" data-lpignore="true" data-1p-ignore>
       <label for="cp">Chave Pix</label>
-      <input id="cp" readonly>
+      <input id="cp" readonly autocomplete="off">
       <button class="btn btn--ghost btn--block" id="cb" type="button">Copiar chave Pix</button>
-      <p class="note">Depois de pagar, envie o comprovante no WhatsApp.</p>
+      <p class="note">Pague pelo Pix e depois envie o comprovante no WhatsApp.</p>
+      <h3>Mensagem para o WhatsApp</h3>
+      <p class="note">Será enviada para <strong id="toNum"></strong></p>
+      <div class="bubble" id="bubble" role="group" aria-label="Prévia da mensagem"></div>
+      <button class="btn btn--ghost btn--block" id="cm" type="button">Copiar mensagem</button>
       <p class="err" id="pe" role="alert"></p>
-      <button class="btn btn--block" id="gp" type="button">Ir para o WhatsApp</button>
+      <a class="btn btn--block" id="gp" href="#" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a>
       <button class="btn btn--ghost btn--block" id="vl" type="button">Voltar</button>
     </section>
 
     <section id="v-ticket" class="panel" hidden aria-labelledby="tkT">
       <h2 id="tkT" tabindex="-1">Feliz Natal e boa sorte!</h2>
       <p>Seus números: <strong id="mn"></strong></p>
+      <p class="note">Não abriu o WhatsApp? Envie o comprovante para <strong id="tkNum"></strong>.</p>
       <p class="note">Quer tentar outros números? Escolha mais bolinhas.</p>
       <button class="btn btn--block" id="again" type="button">Escolher mais números</button>
     </section>
