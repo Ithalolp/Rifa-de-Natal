@@ -24,10 +24,10 @@ h1{margin:0;font:700 clamp(44px,12vw,76px)/1 var(--font-display);text-align:cent
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* Botões */
-.btn{min-height:48px;padding:0 22px;border:0;border-radius:14px;font:600 16px var(--font-text);color:#1c1504;cursor:pointer;background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s,filter .15s;touch-action:manipulation}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;padding:0 22px;border:0;border-radius:14px;font:600 16px var(--font-text);color:#1c1504;cursor:pointer;background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s,filter .15s;touch-action:manipulation}
 .btn:active{transform:translateY(1px) scale(.98)}
 .btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn--block{display:block;width:100%;margin-top:8px}
+.btn--block{display:flex;width:100%;margin-top:8px}
 @media(hover:hover){.btn:hover{filter:brightness(1.07)}}
 
 /* Legenda */
@@ -54,6 +54,8 @@ h1{margin:0;font:700 clamp(44px,12vw,76px)/1 var(--font-display);text-align:cent
 .panel input{width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1px solid #cfc4a6;border-radius:12px;background:#fff;color:var(--panel-ink);font:16px var(--font-text)}
 .panel input:focus-visible{outline:3px solid var(--gold-dark);outline-offset:1px}
 .panel .btn--ghost{color:var(--panel-ink);border-color:rgba(18,48,31,.3)}
+.panel h3{margin:20px 0 2px;font:700 22px/1.1 var(--font-display)}
+.bubble{margin:8px 0;padding:12px 14px;border:1px solid #b9dcb1;border-radius:14px 14px 14px 4px;background:#dcf3d6;color:#102a1a;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .note{font-size:14px;color:#4a5f52}
 .err{min-height:1.4em;color:#9b1c1c;font-weight:600}
 
