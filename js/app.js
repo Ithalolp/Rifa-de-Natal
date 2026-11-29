@@ -81,8 +81,6 @@
   }
 
   const pad = n => String(n).padStart(2, '0');
-  const fmtNum = w => '+' + w.slice(0, 2) + ' ' + w.slice(2, 4) + ' ' +
-    (w.length > 12 ? w.slice(4, 9) + '-' + w.slice(9) : w.slice(4, 8) + '-' + w.slice(8));
 
   // Remove caracteres de controle que podem quebrar a URL
   function sanitizeMsg(s) {
@@ -112,9 +110,6 @@
     return bytes.map(b => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('');
   }
 
-  // IMPORTANTE: sem emojis fora do BMP. Apenas caracteres Unicode 1.0 (BMP-safe)
-  // que são renderizados por qualquer fonte em qualquer Android/iOS.
-  // Estrelas, losangos, setas, traços e check — todos < U+FFFF.
   function buildMsg() {
     const nums = sortedSel();
     const nome = $('#nm').value.trim() || '(seu nome)';
@@ -198,7 +193,7 @@
   $('#nm').oninput = updateMsg;
   $('#tl').oninput = e => { e.target.value = maskTel(e.target.value); updateMsg(); };
 
-  $('#tkNum').textContent = fmtNum(CFG.whats);
+  // Removida a linha: $('#tkNum').textContent = fmtNum(CFG.whats);
   renderHero(); buildGrid(); paint();
   $('#mn').textContent = state.mine.slice().sort((a, b) => a - b).join(', ');
   show(state.mine.length ? 'ticket' : 'pick', false);
