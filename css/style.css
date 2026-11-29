@@ -41,6 +41,7 @@ h1{margin:0;font:700 clamp(44px,12vw,76px)/1 var(--font-display);text-align:cent
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:clamp(6px,1.4vw,10px);padding:16px;border:1px solid var(--line);border-radius:22px;background:rgba(0,0,0,.2)}
 .ball{aspect-ratio:1;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;font:700 clamp(13px,1.1vw + 9px,17px)/1 var(--font-text);color:var(--panel-ink);background:radial-gradient(circle at 35% 28%,#fffaf0,#e6dcc0);box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.1);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s;touch-action:manipulation}
 .ball.is-selected{background:radial-gradient(circle at 35% 28%,var(--gold-light),var(--gold) 60%,var(--gold-dark));box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold),0 8px 16px rgba(0,0,0,.5);transform:scale(1.06)}
+.ball.is-mine{background:radial-gradient(circle at 35% 28%,var(--gold-light),var(--gold) 60%,var(--gold-dark));cursor:default}
 .ball.is-sold{background:#03150f;color:var(--ink-soft);box-shadow:none;opacity:.6;cursor:not-allowed;text-decoration:line-through}
 .ball.is-sold:empty::after{content:"×";font-size:22px}
 @media(hover:hover){.ball:not(:disabled):hover{transform:scale(1.08)}}
