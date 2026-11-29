@@ -34,7 +34,7 @@
   ];
 
   function build() {
-    const n = W < 600 ? 45 : W < 1024 ? 70 : 110;
+    const n = W < 600 ? 28 : W < 1024 ? 45 : 70;
     flakes = Array.from({ length: n }, () => {
       const k = Math.random(), type = k < .72 ? 0 : k < .87 ? 1 : 2;
       const size = type === 0 ? rnd(2, 6) : type === 1 ? rnd(12, 22) : rnd(9, 15);
@@ -48,7 +48,7 @@
     });
   }
   function size() {
-    const dpr = Math.min(devicePixelRatio || 1, W < 700 ? 1.5 : 2);
+    const dpr = 1;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -62,7 +62,9 @@
     ctx.globalAlpha = 1;
   }
   function frame(now) {
-    const dt = Math.min((now - last) / 1000, .05);
+    const el = (now - last) / 1000;
+    if (el < 0.033) { raf = requestAnimationFrame(frame); return; }
+    const dt = Math.min(el, .05);
     last = now; t += dt;
     for (const f of flakes) {
       f.y += f.vy * dt;
