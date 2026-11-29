@@ -1,134 +1,148 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Rifa de Natal</title>
-    <meta
-      name="description"
-      content="Rifa de Natal: cada bolinha esconde um número. Escolha o seu por R$ 5,00, pague por Pix e concorra a prêmios de até R$ 100."
-    />
-    <meta name="theme-color" content="#05241b" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rifa de Natal" />
-    <meta
-      property="og:description"
-      content="Escolha uma bolinha, revele seu número e concorra a prêmios de até R$ 100."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <div class="wrap">
-      <header class="hero">
-        <div class="hero__text">
-          <h1>Rifa de Natal</h1>
-          <p class="lede" id="lede"></p>
-          <div class="facts">
-            <div class="fact">
-              <span>Valor por número</span><b id="kPreco"></b>
-            </div>
-          </div>
-          <!-- Botão CTA: aparece SOMENTE no hero (início do site) -->
-          <button class="btn btn--block cta" id="cta" type="button">
-            Escolher meu número
-          </button>
-        </div>
-        <section class="prize" aria-label="Prêmios">
-          <p class="prize__label">Maior prêmio</p>
-          <p class="prize__top" id="pTop"></p>
-          <p class="prize__rest">Também sorteamos <span id="pRest"></span></p>
-        </section>
-      </header>
-
-      <main>
-        <section id="v-pick" tabindex="-1">
-          <ul class="legend" aria-label="Legenda">
-            <li><i class="sw sw--free"></i>Livre</li>
-            <li><i class="sw sw--sel"></i>Escolhido</li>
-            <li id="lgSold" hidden><i class="sw sw--sold"></i>Vendido</li>
-          </ul>
-          <div class="grid" id="g"></div>
-        </section>
-
-        <section id="v-pay" class="panel" hidden aria-labelledby="payT">
-          <h2 id="payT" tabindex="-1">Pagamento</h2>
-          <p>Números: <strong id="pn"></strong></p>
-          <p>Total: <strong id="pt"></strong></p>
-          <label for="nm">Seu nome</label>
-          <input
-            id="nm"
-            name="rifa_nome"
-            autocomplete="off"
-            autocapitalize="words"
-            spellcheck="false"
-            data-lpignore="true"
-            data-1p-ignore
-          />
-          <label for="tl">WhatsApp com DDD</label>
-          <input
-            id="tl"
-            name="rifa_whats"
-            inputmode="tel"
-            autocomplete="off"
-            maxlength="15"
-            placeholder="(00) 00000-0000"
-            data-lpignore="true"
-            data-1p-ignore
-          />
-          <label for="cp">Chave Pix</label>
-          <input id="cp" readonly autocomplete="off" />
-          <button class="btn btn--ghost btn--block" id="cb" type="button">
-            Copiar chave Pix
-          </button>
-          <p class="note">
-            Pague pelo Pix e depois envie o comprovante no WhatsApp.
-          </p>
-          <p class="err" id="pe" role="alert"></p>
-          <a
-            class="btn btn--block"
-            id="gp"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Enviar no WhatsApp</a
-          >
-          <button class="btn btn--ghost btn--block" id="vl" type="button">
-            Voltar
-          </button>
-        </section>
-
-        <section id="v-ticket" class="panel" hidden aria-labelledby="tkT">
-          <h2 id="tkT" tabindex="-1">Feliz Natal e boa sorte!</h2>
-          <p>Seus números: <strong id="mn"></strong></p>
-          <!-- Linha removida daqui -->
-          <p class="note">Quer tentar outros números? Escolha mais bolinhas.</p>
-          <button class="btn btn--block" id="again" type="button">
-            Escolher mais números
-          </button>
-        </section>
-      </main>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js')</script>
+<title>Rifa de Natal</title>
+<meta name="description" content="Rifa de Natal: cada bolinha esconde um número. Escolha o seu por R$ 5,00, pague por Pix e concorra a prêmios de até R$ 100.">
+<meta name="theme-color" content="#002D29">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rifa de Natal">
+<meta property="og:description" content="Escolha uma bolinha, revele seu número e concorra a prêmios de até R$ 100.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero__text">
+      <h1>Rifa de Natal</h1>
+      <p class="lede" id="lede"></p>
+      <div class="facts">
+        <div class="fact"><span>Valor por número</span><b id="kPreco"></b></div>
+      </div>
+      <!-- Botão CTA: aparece SOMENTE no hero (início do site) -->
+      <button class="btn btn--block cta" id="cta" type="button">Escolher meu número</button>
     </div>
-
-    <div class="bar" id="bar" hidden>
-      <div><small id="cnt"></small><b id="tot"></b></div>
-      <button class="btn" id="go" type="button">Pagar com Pix</button>
+    <div class="hero__art" aria-hidden="true">
+      <svg class="tree" viewBox="0 0 300 360" role="presentation" focusable="false">
+        <defs>
+          <linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B7A69"/><stop offset=".6" stop-color="#07564D"/><stop offset="1" stop-color="#003F3C"/></linearGradient>
+          <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D48A"/><stop offset=".55" stop-color="#D9AD58"/><stop offset="1" stop-color="#A87F34"/></linearGradient>
+          <radialGradient id="gBg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#0E8A76"/><stop offset="1" stop-color="#002D29"/></radialGradient>
+          <radialGradient id="gBo" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FBE8B0"/><stop offset=".55" stop-color="#D9AD58"/><stop offset="1" stop-color="#8F6A28"/></radialGradient>
+          <radialGradient id="gHalo"><stop offset="0" stop-color="#F2D48A" stop-opacity=".9"/><stop offset="1" stop-color="#F2D48A" stop-opacity="0"/></radialGradient>
+          <symbol id="flake" viewBox="-10 -10 20 20"><g stroke="#EAF4FF" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M0-9V9M-8-4.5L8 4.5M-8 4.5L8-4.5"/><path d="M0-6l-2-2M0-6l2-2M0 6l-2 2M0 6l2 2"/></g></symbol>
+          <symbol id="bow" viewBox="-20 -14 40 30"><path d="M0 0C-8-12-19-10-18-2C-17 6-8 4 0 0zM0 0C8-12 19-10 18-2C17 6 8 4 0 0z" fill="url(#gG)"/><path d="M-3 3L-9 15M3 3L9 15" stroke="#D9AD58" stroke-width="3" stroke-linecap="round"/><circle r="3.4" fill="#F2D48A"/></symbol>
+        </defs>
+        <use class="deco" href="#flake" x="22" y="70" width="22" height="22" opacity=".7" style="--d:0s"/>
+        <use class="deco" href="#flake" x="258" y="110" width="18" height="18" opacity=".6" style="--d:1.2s"/>
+        <use class="deco" href="#flake" x="14" y="200" width="16" height="16" opacity=".55" style="--d:2s"/>
+        <use class="deco" href="#flake" x="266" y="236" width="22" height="22" opacity=".7" style="--d:.6s"/>
+        <g class="tree__sway">
+          <rect x="138" y="298" width="24" height="40" fill="#5A4121"/>
+          <rect x="116" y="330" width="68" height="18" rx="3" fill="url(#gG)"/>
+          <path d="M150 140L252 300Q201 316 150 302Q99 316 48 300Z" fill="url(#gT)" stroke="rgba(242,212,138,.22)"/>
+          <path d="M150 92L222 214Q186 228 150 216Q114 228 78 214Z" fill="url(#gT)" stroke="rgba(242,212,138,.22)"/>
+          <path d="M150 52L196 140Q173 150 150 142Q127 150 104 140Z" fill="url(#gT)" stroke="rgba(242,212,138,.22)"/>
+          <g fill="none" stroke="url(#gG)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6">
+            <path d="M122 108Q150 128 178 108"/><path d="M102 176Q150 204 198 176"/><path d="M76 262Q150 296 224 262"/>
+          </g>
+          <use href="#bow" x="132" y="141" width="36" height="27"/>
+          <use href="#bow" x="132" y="226" width="36" height="27"/>
+          <g stroke="rgba(255,255,255,.25)" stroke-width=".8">
+            <circle cx="92" cy="288" r="8" fill="url(#gBo)"/><circle cx="150" cy="291" r="8" fill="url(#gBg)"/><circle cx="208" cy="288" r="8" fill="url(#gBo)"/>
+            <circle cx="112" cy="268" r="7" fill="url(#gBg)"/><circle cx="188" cy="270" r="7" fill="url(#gBo)"/>
+            <circle cx="118" cy="205" r="7" fill="url(#gBo)"/><circle cx="170" cy="206" r="7" fill="url(#gBg)"/>
+            <circle cx="150" cy="132" r="5.5" fill="url(#gBg)"/><circle cx="130" cy="186" r="6" fill="url(#gBg)"/><circle cx="176" cy="238" r="6" fill="url(#gBo)"/><circle cx="124" cy="240" r="6" fill="url(#gBg)"/>
+          </g>
+          <g fill="#F2D48A">
+            <circle class="tw" cx="136" cy="118" r="2.2" style="--d:0s"/><circle class="tw" cx="168" cy="122" r="2.2" style="--d:.7s"/>
+            <circle class="tw" cx="104" cy="196" r="2.2" style="--d:1.4s"/><circle class="tw" cx="196" cy="198" r="2.2" style="--d:.3s"/>
+            <circle class="tw" cx="150" cy="190" r="2.2" style="--d:1s"/><circle class="tw" cx="86" cy="270" r="2.2" style="--d:1.9s"/>
+            <circle class="tw" cx="214" cy="272" r="2.2" style="--d:.5s"/><circle class="tw" cx="132" cy="276" r="2.2" style="--d:1.2s"/>
+            <circle class="tw" cx="170" cy="280" r="2.2" style="--d:2.1s"/><circle class="tw" cx="150" cy="104" r="2.2" style="--d:1.6s"/>
+            <circle class="tw" cx="230" cy="296" r="2.2" style="--d:.9s"/><circle class="tw" cx="70" cy="296" r="2.2" style="--d:1.7s"/>
+          </g>
+          <circle class="star-halo" cx="150" cy="38" r="34" fill="url(#gHalo)"/>
+          <polygon points="150,18 154.7,31.5 169,31.8 157.6,40.5 161.8,54.2 150,46 138.2,54.2 142.4,40.5 131,31.8 145.3,31.5" fill="url(#gG)" stroke="#F2D48A" stroke-width=".8" stroke-linejoin="round"/>
+        </g>
+      </svg>
     </div>
+  </header>
 
-    <script src="js/config.js"></script>
-    <script src="js/app.js"></script>
-  </body>
+  <section class="prizes reveal" aria-labelledby="prT">
+    <h2 class="prizes__title" id="prT">Prêmios</h2>
+    <p class="prize__label">Maior prêmio</p>
+    <p class="prize__top" id="pTop"></p>
+    <p class="prize__sub">Também sorteamos</p>
+    <ul class="prize__rest" id="pRest"></ul>
+  </section>
+
+  <main>
+    <section id="v-pick" tabindex="-1" aria-labelledby="pickT">
+      <h2 class="sec-title reveal" id="pickT">Escolha sua bolinha</h2>
+      <ul class="legend reveal" aria-label="Legenda">
+        <li><i class="sw sw--free"></i>Livre</li>
+        <li><i class="sw sw--sel"></i>Escolhido</li>
+        <li id="lgSold" hidden><i class="sw sw--sold"></i>Vendido</li>
+      </ul>
+      <div class="grid reveal" id="g"></div>
+    </section>
+
+    <section id="v-pay" class="panel reveal" hidden aria-labelledby="payT">
+      <h2 id="payT" tabindex="-1">Pagamento</h2>
+      <p>Números: <strong id="pn"></strong></p>
+      <p>Total: <strong id="pt"></strong></p>
+      <label for="nm">Seu nome</label>
+      <input id="nm" name="rifa_nome" autocomplete="off" autocapitalize="words" spellcheck="false" data-lpignore="true" data-1p-ignore>
+      <label for="tl">WhatsApp com DDD</label>
+      <input id="tl" name="rifa_whats" inputmode="tel" autocomplete="off" maxlength="15" placeholder="(00) 00000-0000" data-lpignore="true" data-1p-ignore>
+      <label for="cp">Chave Pix</label>
+      <input id="cp" readonly autocomplete="off">
+      <button class="btn btn--ghost btn--block" id="cb" type="button">Copiar chave Pix</button>
+      <p class="note">Pague pelo Pix e depois envie o comprovante no WhatsApp.</p>
+      <p class="err" id="pe" role="alert"></p>
+      <a class="btn btn--block" id="gp" href="#" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a>
+      <button class="btn btn--ghost btn--block" id="vl" type="button">Voltar</button>
+    </section>
+
+    <section id="v-ticket" class="panel reveal" hidden aria-labelledby="tkT">
+      <h2 id="tkT" tabindex="-1">Feliz Natal e boa sorte!</h2>
+      <p>Seus números: <strong id="mn"></strong></p>
+      <p class="note">Quer tentar outros números? Escolha mais bolinhas.</p>
+      <button class="btn btn--block" id="again" type="button">Escolher mais números</button>
+    </section>
+  </main>
+
+  <footer class="foot reveal">
+    <h2>Como participar</h2>
+    <ol class="steps">
+      <li>Toque em uma bolinha</li>
+      <li>Pague por Pix</li>
+      <li>Envie o comprovante no WhatsApp</li>
+    </ol>
+    <p>Feliz Natal e boa sorte!</p>
+  </footer>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar__top"><small id="cnt"></small><small id="unit"></small></div>
+  <p class="bar__nums" id="bnums"></p>
+  <div class="bar__tot"><small>Total</small><b id="tot"></b></div>
+  <button class="btn" id="go" type="button">Pagar com Pix</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/snow.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/app.js"></script>
+</body>
 </html>

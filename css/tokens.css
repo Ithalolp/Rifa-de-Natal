@@ -1,16 +1,18 @@
-:root {
-  --bg: #05241b;
-  --surface: #0b3a2b;
-  --surface-2: #10503a;
-  --ink: #f7f1e3;
-  --ink-soft: #bfd0c3;
-  --gold: #d9b865;
-  --gold-light: #f0dca0;
-  --gold-dark: #a8863a;
-  --line: rgba(217, 184, 101, 0.3);
-  --panel-ink: #12301f;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-text: "Inter", system-ui, sans-serif;
-  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
-  --max: 760px;
+/* ==== TOKENS — altere aqui para mudar a identidade cromática ==== */
+:root{
+  --bg:#002D29;            /* verde floresta */
+  --surface:#003F3C;       /* verde petróleo */
+  --surface-2:#07564D;     /* verde esmeralda */
+  --ink:#F5F0E4;           /* branco quente */
+  --ink-soft:#B9CFC6;
+  --gold:#D9AD58;          /* dourado principal */
+  --gold-light:#F2D48A;    /* dourado champagne */
+  --gold-dark:#A87F34;
+  --line:rgba(217,173,88,.28);
+  --panel-ink:#12301f;
+  --gold-grad:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-text:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+  --max:760px;
 }

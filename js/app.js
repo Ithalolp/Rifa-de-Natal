@@ -16,12 +16,19 @@
   const total = () => state.sel.size * CFG.preco;
   const sortedSel = () => [...state.sel].sort((a, b) => a - b);
 
+  const GIFT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>';
   function renderHero() {
     const p = [...CFG.premios].sort((a, b) => b - a);
     $('#lede').textContent = CFG.lede;
     $('#kPreco').textContent = brl(CFG.preco);
     $('#pTop').textContent = 'R$ ' + p[0];
-    $('#pRest').textContent = p.slice(1).map(v => 'R$ ' + v).join(', ').replace(/, ([^,]*)$/, ' e $1');
+    const rest = $('#pRest'); rest.textContent = '';
+    p.slice(1).forEach(v => {
+      const li = document.createElement('li'); li.className = 'gift';
+      li.insertAdjacentHTML('afterbegin', GIFT);
+      const sp = document.createElement('span'); sp.textContent = 'R$ ' + v;
+      li.appendChild(sp); rest.appendChild(li);
+    });
     $('#lgSold').hidden = !sold.size;
   }
 
@@ -46,6 +53,10 @@
       const n = +b.dataset.n;
       state.sel.has(n) ? state.sel.delete(n) : state.sel.add(n);
       paint(); updateBar();
+      if (state.sel.has(n)) { // confirmação visual discreta
+        b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop');
+        b.addEventListener('animationend', () => b.classList.remove('is-pop'), { once: true });
+      }
     });
   }
   function paint() {
@@ -62,9 +73,14 @@
     });
   }
   function updateBar() {
-    // A barra de pagar só aparece na tela de escolha
-    $('#bar').hidden = !state.sel.size || state.view !== 'pick';
-    $('#cnt').textContent = state.sel.size + ' número(s)';
+    // A barra aparece na tela de escolha; vazia fica discreta e o botão desativado
+    const n = state.sel.size;
+    $('#bar').hidden = state.view !== 'pick';
+    $('#bar').classList.toggle('is-empty', !n);
+    $('#go').disabled = !n;
+    $('#cnt').textContent = n ? n + ' número(s)' : 'Nenhum número escolhido';
+    $('#bnums').textContent = n ? sortedSel().map(pad).join(', ') : 'Toque em uma bolinha para revelar seu número';
+    $('#unit').textContent = brl(CFG.preco) + ' por número';
     $('#tot').textContent = brl(total());
   }
 
