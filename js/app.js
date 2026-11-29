@@ -84,13 +84,36 @@
   const fmtNum = w => '+' + w.slice(0, 2) + ' ' + w.slice(2, 4) + ' ' +
     (w.length > 12 ? w.slice(4, 9) + '-' + w.slice(9) : w.slice(4, 8) + '-' + w.slice(8));
 
-  // Remove caracteres de controle e variation selectors (causa dos "�" no WhatsApp)
-  // Mantém apenas caracteres BMP + emojis seguros.
+  // Remove caracteres de controle que podem quebrar a URL
   function sanitizeMsg(s) {
-    return s
-      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-      .replace(/\uFE0F/g, '')
-      .replace(/\u200D/g, '');
+    return s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+  }
+
+  // Codifica string em UTF-8 percent-encoding tratando surrogate pairs corretamente.
+  // Evita o bug do wa.me que corrompe emojis (> U+FFFF) em "�" no WhatsApp.
+  // Diferença crítica do encodeURIComponent: aqui TODO byte vira %XX, deixando
+  // a URL 100% ASCII — o WhatsApp não tem o que re-decodificar errado.
+  function encodeForWhatsApp(str) {
+    const bytes = [];
+    for (const ch of Array.from(str)) {
+      const cp = ch.codePointAt(0);
+      if (cp < 0x80) {
+        bytes.push(cp);
+      } else if (cp < 0x800) {
+        bytes.push(0xC0 | (cp >> 6), 0x80 | (cp & 0x3F));
+      } else if (cp < 0x10000) {
+        bytes.push(0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+      } else {
+        // Fora do BMP (emojis modernos) — surrogate pair fundido corretamente em 4 bytes
+        bytes.push(
+          0xF0 | (cp >> 18),
+          0x80 | ((cp >> 12) & 0x3F),
+          0x80 | ((cp >> 6) & 0x3F),
+          0x80 | (cp & 0x3F)
+        );
+      }
+    }
+    return bytes.map(b => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('');
   }
 
   function buildMsg() {
@@ -100,8 +123,6 @@
     const listaNums = nums.map(pad).join(' • ');
     const plural = nums.length > 1 ? 'Números' : 'Número';
 
-    // Emojis 100% seguros (Unicode 6.0 / BMP, sem variation selectors):
-    // 🎄 🎅 🎁 ⭐ 💰 👤 📱 🎉 ✅ 🔔 — todos funcionam em Android, iOS e WhatsApp Web.
     return [
       '🎄 *RIFA DE NATAL* 🎄',
       '━━━━━━━━━━━━━━━━',
@@ -123,7 +144,7 @@
   // A mensagem só aparece dentro do WhatsApp: aqui apenas montamos o link de envio.
   function updateMsg() {
     const msg = sanitizeMsg(buildMsg());
-    $('#gp').href = 'https://wa.me/' + CFG.whats + '?text=' + encodeURIComponent(msg);
+    $('#gp').href = 'https://wa.me/' + CFG.whats + '?text=' + encodeForWhatsApp(msg);
   }
   const clearFields = () => { $('#nm').value = ''; $('#tl').value = ''; };
 
