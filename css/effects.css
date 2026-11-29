@@ -16,14 +16,11 @@
 .hero__art{position:relative;display:grid;place-items:center;justify-self:center}
 .hero__art::before{content:"";position:absolute;inset:-6% -14%;background:radial-gradient(closest-side,rgba(242,212,138,.2),rgba(7,86,77,.25) 55%,transparent 75%);pointer-events:none}
 .tree{position:relative;width:min(62vw,250px);height:auto;overflow:visible}
-.tree__sway{transform-origin:150px 340px;animation:sway 9s ease-in-out infinite alternate}
+.tree__sway{transform-origin:150px 340px}
 .tw{animation:twinkle 2.8s ease-in-out infinite;animation-delay:var(--d,0s)}
 .star-halo{transform-origin:150px 38px;animation:halo 4s ease-in-out infinite}
-.deco{animation:drift 7s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
-@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
 @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes halo{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.85;transform:scale(1.15)}}
-@keyframes drift{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+@keyframes halo{0%,100%{opacity:.35}50%{opacity:.85}}
 @media(min-width:880px){.tree{width:min(34vw,340px)}}
 
 /* Confirmação ao escolher uma bolinha */
