@@ -109,28 +109,31 @@
     return bytes.map(b => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('');
   }
 
-  function buildMsg() {
+    function buildMsg() {
     const nums = sortedSel();
     const nome = $('#nm').value.trim() || '(seu nome)';
     const tel = $('#tl').value.trim() || '(seu WhatsApp)';
-    const listaNums = nums.map(pad).join(' • ');
+    const listaNums = nums.map(pad).join('  •  ');
     const plural = nums.length > 1 ? 'Números' : 'Número';
 
     return [
-      '★ RIFA DE NATAL ★',
-      '━━━━━━━━━━━━━━━━',
+      '🎄 *RIFA DE NATAL* 🎄',
+      '╭──────────────────────╮',
+      '   ✨ *COMPROVANTE DE RESERVA* ✨',
+      '╰──────────────────────╯',
       '',
-      'Olá! Já fiz o pagamento via Pix e estou enviando meu comprovante.',
+      'Olá! Já fiz o pagamento via Pix e estou enviando o comprovante em anexo.',
       '',
-      '✦ ' + plural + ': ' + listaNums,
-      '› Total: ' + brl(total()) + ' (' + nums.length + ' × ' + brl(CFG.preco) + ')',
-      '› Nome: ' + nome,
-      '› WhatsApp: ' + tel,
+      '  💰 *Total:* ' + brl(total()) + ' (' + nums.length + ' × ' + brl(CFG.preco) + ')',
+      '  🎟️ *' + plural + ':* ' + listaNums,
       '',
-      '━━━━━━━━━━━━━━━━',
-      '✓ O comprovante segue em anexo.',
+      '┏━━━━━━━━━━━━━━━━━━━━━━',
+      '┃ 👤 *Nome:* ' + nome,
+      '┃ 📱 *WhatsApp:* ' + tel,
+      '┗━━━━━━━━━━━━━━━━━━━━━━',
       '',
-      '_Obrigado e Feliz Natal!_'
+      'Desejo muita sorte a nós dois! 🍀',
+      '_Obrigado e Feliz Natal!_ 🎁'
     ].join('\n');
   }
 
